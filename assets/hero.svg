@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="600" viewBox="0 0 1440 600" role="img" aria-labelledby="title desc">
+<title id="title">Shubham Das — full stack developer &amp; AI explorer</title>
+<desc id="desc">Bhopal, India. Turning ideas into useful products. Open to collaboration. A slowly rotating orbit connects idea, code, and ship.</desc>
+<defs><pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#39505c" opacity=".32"/></pattern></defs><rect width="100%" height="100%" rx="24" fill="#0c141c"/><rect x="1" y="1" width="99.8%" height="99.6%" rx="24" fill="url(#dots)" stroke="#24353f"/><path d="M70 100H1370" stroke="#24353f"/><text x="70" y="64" fill="#b5f4cf" font-size="20" font-weight="500" font-family="Consolas,monospace" letter-spacing="2">SD / THE BUILDER FILES</text><circle cx="1064" cy="58" r="5" fill="#b5f4cf"/><text x="1082" y="65" fill="#b5f4cf" font-size="19" font-weight="400" font-family="Consolas,monospace" >OPEN TO COLLABORATE</text><text x="66" y="241" fill="#f0f4f2" font-size="108" font-weight="700" font-family="Segoe UI,Arial,sans-serif" letter-spacing="-5">Shubham Das.</text><text x="70" y="307" fill="#b5f4cf" font-size="33" font-weight="500" font-family="Segoe UI,Arial,sans-serif" >Full stack developer. AI explorer.</text><text x="70" y="362" fill="#9bafb8" font-size="25" font-weight="400" font-family="Segoe UI,Arial,sans-serif" >I connect thoughtful interfaces, solid APIs,</text><text x="70" y="398" fill="#9bafb8" font-size="25" font-weight="400" font-family="Segoe UI,Arial,sans-serif" >and AI that makes itself useful.</text>
+<g transform="translate(1133 310) scale(0.86)">
+  <circle r="191" fill="none" stroke="#24353f" stroke-dasharray="2 12"/>
+  <path d="M-219 0H-170M170 0H219M0-219V-170M0 170V219" stroke="#24353f"/>
+  <circle r="138" fill="none" stroke="#24353f"/>
+  <g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="36s" repeatCount="indefinite"/>
+    <circle r="167" fill="none" stroke="#b5f4cf" stroke-opacity=".65" stroke-width="2"
+      stroke-dasharray="110 939" transform="rotate(-90)"/>
+    <circle cx="167" r="4" fill="#b5f4cf"/>
+    <circle cx="-167" r="3" fill="#9bafb8"/>
+  </g>
+  <path d="M-95-95L95 95M95-95L-95 95" stroke="#24353f"/>
+  <rect x="-94" y="-94" width="188" height="188" rx="36" fill="none" stroke="#24353f" transform="rotate(45)"/>
+  <circle r="65" fill="#111d27" stroke="#b5f4cf" stroke-opacity=".5"><animate attributeName="r" values="61;67;61" dur="5s" repeatCount="indefinite"/></circle>
+  <text x="0" y="16" fill="#b5f4cf" font-size="52" font-weight="600" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle" letter-spacing="-4">sd.</text>
+  <circle r="5" fill="#b5f4cf" cx="0" cy="0"><animateMotion dur="12s" repeatCount="indefinite" path="M 0,-138 A 138,138 0 1,1 0,138 A 138,138 0 1,1 0,-138"/></circle>
+  <rect x="-62" y="-211" width="124" height="35" rx="17" fill="#111d27" stroke="#24353f"/>
+  <text x="0" y="-188" fill="#9bafb8" font-size="17" font-weight="400" font-family="Consolas,monospace" text-anchor="middle" letter-spacing="3">IDEA</text>
+  <rect x="128" y="70" width="103" height="35" rx="17" fill="#111d27" stroke="#24353f"/>
+  <text x="179" y="93" fill="#9bafb8" font-size="17" font-weight="400" font-family="Consolas,monospace" text-anchor="middle" letter-spacing="3">CODE</text>
+  <rect x="-209" y="70" width="103" height="35" rx="17" fill="#111d27" stroke="#24353f"/>
+  <text x="-157" y="93" fill="#9bafb8" font-size="17" font-weight="400" font-family="Consolas,monospace" text-anchor="middle" letter-spacing="3">SHIP</text>
+</g><path d="M70 488H1370" stroke="#24353f"/><text x="70" y="539" fill="#9bafb8" font-size="20" font-weight="400" font-family="Consolas,monospace" >REACT / NEXT.JS / TYPESCRIPT / GEN AI</text><text x="1370" y="539" fill="#b5f4cf" font-size="20" font-weight="400" font-family="Consolas,monospace" text-anchor="end">BHOPAL, INDIA ↗</text>
+</svg>
