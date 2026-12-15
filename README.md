@@ -1,111 +1,112 @@
-<!-- Custom artwork lives in /assets. Regenerate it with python scripts/generate_assets.py. -->
-
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/hero-mobile-still.svg">
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/hero-still.svg">
-  <source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg">
-  <img src="./assets/hero.svg" width="100%" alt="Shubham Das. Full stack developer and AI explorer in Bhopal, India. Turning ideas into useful products. Open to collaboration.">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark) and (max-width: 600px)" srcset="./assets/profile-dark-mobile-still.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/profile-light-mobile-still.svg">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/profile-dark-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/profile-light-still.svg">
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="./assets/profile-dark-mobile.svg">
+  <source media="(max-width: 600px)" srcset="./assets/profile-light-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-dark.svg">
+  <img src="./assets/profile-light.svg" width="100%" alt="Shubham Das — Full Stack Developer and AI Explorer. Bhopal, India. Open to collaborate. An original anime landscape with drifting autumn leaves.">
 </picture>
 
-<p align="center">
-  <a href="https://shubhamdas27.vercel.app/"><b>Portfolio</b></a>
-  &nbsp; · &nbsp;
-  <a href="https://www.linkedin.com/in/shubhamdas27/"><b>LinkedIn</b></a>
-  &nbsp; · &nbsp;
-  <a href="mailto:work.shubhamdas@gmail.com"><b>Email</b></a>
+<p>
+  <a href="https://shubhamdas27.vercel.app/">Portfolio ↗︎</a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/shubhamdas27/">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="mailto:work.shubhamdas@gmail.com">Email</a> &nbsp;·&nbsp;
+  <a href="https://leetcode.com/Shubhamdas27/">LeetCode</a>
 </p>
 
-<br>
+## *about me.*
 
-### A little context.
+Hey, I'm **Shubham** — a full stack developer building thoughtful interfaces, useful automation, and products powered by AI. Currently building at [AnythingAI Labs](https://github.com/anythingai-labs), with a background in ECE at MITS, Gwalior.
 
-I'm **Shubham**, a full stack developer who likes taking an idea from the first interface to the APIs behind it. My sweet spot: thoughtful web experiences, useful automation, and AI that solves a real problem.
+Lately, I'm spending more time with **LLMs, RAG, and system design**. Away from the editor: good food, lo-fi beats, and the next idea.
 
-- **Building** AI-powered automation tools at [AnythingAI Labs](https://github.com/anythingai-labs).
-- **Exploring** LLMs, RAG pipelines, system design, and the infrastructure that connects them.
-- **Background** in Electronics & Communication at MITS, Gwalior.
-- **Outside the editor** — good food, lo-fi beats, and another idea to try.
+## *tech stack.*
 
-<br>
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark) and (max-width: 600px)" srcset="./assets/stack-dark-mobile-still.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/stack-light-mobile-still.svg">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/stack-dark-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/stack-light-still.svg">
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="./assets/stack-dark-mobile.svg">
+  <source media="(max-width: 600px)" srcset="./assets/stack-light-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg">
+  <img src="./assets/stack-light.svg" width="100%" alt="React, Next.js, TypeScript, Tailwind CSS, Node.js, Python, PostgreSQL, Docker, OpenAI, and LangChain. A gently scrolling strip of tools.">
+</picture>
 
-### Selected work.
+## *selected work.*
 
-From intelligent workflows to playful interfaces. A few things I've been building:
+**[Auralis AI ↗︎](https://github.com/Shubhamdas27/Auralis-AI)** &nbsp; <sub>AI & automation</sub><br>
+Intelligent workflows and chatbots that take repetitive work off people's hands.
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/Shubhamdas27/Auralis-AI">
-        <picture>
-          <source media="(max-width: 600px)" srcset="./assets/project-auralis-mobile.svg">
-          <img src="./assets/project-auralis.svg" width="100%" alt="Auralis AI — intelligent automation and chatbots for business workflows. TypeScript, AI automation. View repository.">
-        </picture>
-      </a>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/Shubhamdas27/Autofill-Ai">
-        <picture>
-          <source media="(max-width: 600px)" srcset="./assets/project-autofill-mobile.svg">
-          <img src="./assets/project-autofill.svg" width="100%" alt="Autofill.AI — AI and browser automation for repetitive forms. JavaScript, browser automation. View repository.">
-        </picture>
-      </a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/Shubhamdas27/SevaDaan">
-        <picture>
-          <source media="(max-width: 600px)" srcset="./assets/project-sevadaan-mobile.svg">
-          <img src="./assets/project-sevadaan.svg" width="100%" alt="SevaDaan — a platform connecting NGOs, volunteers, and donors. TypeScript, social impact. View repository.">
-        </picture>
-      </a>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/Shubhamdas27/Fizz-Drink-it-Feel-it">
-        <picture>
-          <source media="(max-width: 600px)" srcset="./assets/project-fizz-mobile.svg">
-          <img src="./assets/project-fizz.svg" width="100%" alt="Fizz — a playful 3D animated storefront for a fictional soda brand. TypeScript, 3D and motion. View repository.">
-        </picture>
-      </a>
-    </td>
-  </tr>
-</table>
+**[Autofill.AI ↗︎](https://github.com/Shubhamdas27/Autofill-Ai)** &nbsp; <sub>Productivity</sub><br>
+AI meets browser automation to make filling repetitive forms easier.
 
-**Also on my workbench** &nbsp; [GIGFLOW — HR dashboard](https://github.com/Shubhamdas27/GIGFLOW) · [Enigma Fest — event portal](https://enigmamits.tech/)
+**[SevaDaan ↗︎](https://github.com/Shubhamdas27/SevaDaan)** &nbsp; <sub>Social impact</sub><br>
+A shared platform connecting NGOs, volunteers, and donors.
 
-[Explore all repositories ↗︎](https://github.com/Shubhamdas27?tab=repositories)
+**[Fizz ↗︎](https://github.com/Shubhamdas27/Fizz-Drink-it-Feel-it)** &nbsp; <sub>3D & motion</sub><br>
+A playful, animated storefront for a fictional soda brand.
 
-<br>
+<sub>Also built: [GIGFLOW](https://github.com/Shubhamdas27/GIGFLOW) · [Enigma Fest](https://enigmamits.tech/) · [All repositories ↗︎](https://github.com/Shubhamdas27?tab=repositories)</sub>
 
-### Tools of the trade.
+## *Experience*
 
-| Layer | What I reach for |
-| :--- | :--- |
-| **Interfaces** | React · Next.js · TypeScript · Tailwind CSS · GSAP |
-| **APIs & services** | Node.js · Express · Python · FastAPI |
-| **Data** | PostgreSQL · MongoDB · Redis · Prisma |
-| **AI & automation** | OpenAI · LangChain · RAG · Vector databases |
-| **Shipping & tooling** | Docker · AWS · Vercel · Git · Figma · Postman |
+**Web Developer Intern · Eways Services Pvt. Ltd.**<br>
+<sub>May – July 2024 · Indore, India</sub>
 
 <details>
-  <summary><b>Currently going deeper into</b></summary>
-  <br>
+  <summary>Company website, full stack development, and NGO tooling.</summary>
 
-  RAG and retrieval quality, LLM integrations, Docker & Kubernetes, Apache Kafka, and system design.
+  Redesigned the company website, handled UI/UX and backend integration, and built an internal NGO management product with automation and dashboards.
 
 </details>
 
-<br>
+**Visual & Design Lead · GDG on Campus, MITS**<br>
+<sub>September 2023 – Present · Gwalior, India</sub>
 
-### Have something in mind?
+<details>
+  <summary>Visual identity and design for the campus developer community.</summary>
 
-I'm open to **collaborations, open source, and freelance projects**. If you're building something useful, I'd love to hear about it.
+  Led event design, created posters and digital assets, and worked with developers and organizers to keep the community's visual identity consistent.
 
-**[Let's talk ↗︎](mailto:work.shubhamdas@gmail.com)** &nbsp; [work.shubhamdas@gmail.com](mailto:work.shubhamdas@gmail.com)
+</details>
 
-<br>
+## *GitHub Activity*
 
 <picture>
-  <source media="(max-width: 600px)" srcset="./assets/footer-mobile.svg">
-  <img src="./assets/footer.svg" width="100%" alt="Stay curious. Build useful things. — Shubham Das">
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="./assets/activity-dark-mobile.svg">
+  <source media="(max-width: 600px)" srcset="./assets/activity-light-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg">
+  <img src="./assets/activity-light.svg" width="100%" alt="Shubham's public GitHub contribution calendar, total contributions, active days, and longest streak. Automatically refreshed daily.">
 </picture>
+
+<sub>A little proof of progress. [View activity on GitHub ↗︎](https://github.com/Shubhamdas27?tab=overview)</sub>
+
+## *Testimonials*
+
+> “His technical expertise and creative approach are truly impressive.”<br>
+> **Priya Sharma** · Eways Services
+
+> “Professional, reliable, and incredibly skilled.”<br>
+> **Michael Chen** · GigFlow Company
+
+> “The design was modern, the functionality was seamless.”<br>
+> **Sarah Johnson** · Ignite Clothing
+
+<sub>[Client feedback from my portfolio ↗︎](https://shubhamdas27.vercel.app/#testimonials)</sub>
+
+## *Development*
+
+| | |
+| :--- | :--- |
+| **[Setup ↗︎](./development/SETUP.md)** | Getting started with my web and AI projects. |
+| **[Toolbox ↗︎](./development/TOOLBOX.md)** | The editors, design tools, and services I work with. |
+
+Web applications · API development · AI integrations · Workflow automation
+
+---
+
+Have something in mind? **[Let's build it ↗︎](mailto:work.shubhamdas@gmail.com)**<br>
+<sub>Open to collaborations, open source, and freelance work.</sub>

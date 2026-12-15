@@ -1,180 +1,143 @@
-"""Generate the profile's original SVG artwork. Python standard library only.
+"""Build the minimal profile artwork with Python's standard library.
 
-Run from anywhere: python scripts/generate_assets.py
-The README uses picture sources for mobile layouts and reduced motion.
-All assets are self-contained: no fonts, images, scripts, or remote services.
+Run: python scripts/generate_assets.py
+The original cover and the owner's public GitHub avatar are embedded so SVGs
+load inside GitHub's image sandbox. No runtime image/font services are used.
 """
 
+import base64
 from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ROOT / "assets"
-BG = "#0c141c"
-PANEL = "#111d27"
-LINE = "#24353f"
-WHITE = "#f0f4f2"
-MUTED = "#9bafb8"
-MINT = "#b5f4cf"
-SANS = "Segoe UI,Arial,sans-serif"
-MONO = "Consolas,monospace"
+ASSETS = ROOT / 'assets'
+SANS = 'Segoe UI,Arial,sans-serif'
+THEMES = {
+    'dark': {'bg':'#0d1117', 'fg':'#f0f0f0', 'muted':'#93989e', 'line':'#30343a', 'pill':'#171b21'},
+    'light': {'bg':'#ffffff', 'fg':'#202124', 'muted':'#6a6c72', 'line':'#e4e5e7', 'pill':'#f6f7f8'},
+}
 
 
-def text(x, y, value, size=24, color=WHITE, weight=400, mono=False, extra=""):
-    family = MONO if mono else SANS
-    return (f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" '
-            f'font-weight="{weight}" font-family="{family}" {extra}>'
-            f'{escape(value)}</text>')
+def embedded(name):
+    data = base64.b64encode((ASSETS / name).read_bytes()).decode('ascii')
+    return 'data:image/jpeg;base64,' + data
 
 
-def svg(width, height, title, body, description=""):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" '
-            f'height="{height}" viewBox="0 0 {width} {height}" '
-            f'role="img" aria-labelledby="title desc">\n'
-            f'<title id="title">{escape(title)}</title>\n'
-            f'<desc id="desc">{escape(description or title)}</desc>\n'
-            f'{body}\n</svg>\n')
+def text(x, y, value, size, color, extra=''):
+    return f'<text x="{x}" y="{y}" fill="{color}" font-family="{SANS}" font-size="{size}" {extra}>{escape(value)}</text>'
 
 
-def write(name, width, height, title, body, description=""):
-    (ASSETS / name).write_text(svg(width, height, title, body, description), encoding="utf-8")
+def write(name, w, h, title, description, content):
+    source = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
+              f'viewBox="0 0 {w} {h}" role="img" aria-labelledby="title desc">'
+              f'<title id="title">{escape(title)}</title><desc id="desc">{escape(description)}</desc>'
+              + content + '</svg>\n')
+    (ASSETS / name).write_text(source, encoding='utf-8')
 
 
-def orbit(cx, cy, scale=1, animated=True):
-    rotate = ('<animateTransform attributeName="transform" type="rotate" '
-              'from="0" to="360" dur="36s" repeatCount="indefinite"/>' if animated else '')
-    travel = ('<animateMotion dur="12s" repeatCount="indefinite" '
-              'path="M 0,-138 A 138,138 0 1,1 0,138 A 138,138 0 1,1 0,-138"/>' if animated else '')
-    pulse = ('<animate attributeName="r" values="61;67;61" dur="5s" '
-             'repeatCount="indefinite"/>' if animated else '')
-    return f'''
-<g transform="translate({cx} {cy}) scale({scale})">
-  <circle r="191" fill="none" stroke="{LINE}" stroke-dasharray="2 12"/>
-  <path d="M-219 0H-170M170 0H219M0-219V-170M0 170V219" stroke="{LINE}"/>
-  <circle r="138" fill="none" stroke="{LINE}"/>
-  <g>{rotate}
-    <circle r="167" fill="none" stroke="{MINT}" stroke-opacity=".65" stroke-width="2"
-      stroke-dasharray="110 939" transform="rotate(-90)"/>
-    <circle cx="167" r="4" fill="{MINT}"/>
-    <circle cx="-167" r="3" fill="{MUTED}"/>
-  </g>
-  <path d="M-95-95L95 95M95-95L-95 95" stroke="{LINE}"/>
-  <rect x="-94" y="-94" width="188" height="188" rx="36" fill="none" stroke="{LINE}" transform="rotate(45)"/>
-  <circle r="65" fill="{PANEL}" stroke="{MINT}" stroke-opacity=".5">{pulse}</circle>
-  {text(0, 16, 'sd.', 52, MINT, 600, extra='text-anchor="middle" letter-spacing="-4"')}
-  <circle r="5" fill="{MINT}" cx="0" cy="{0 if animated else -138}">{travel}</circle>
-  <rect x="-62" y="-211" width="124" height="35" rx="17" fill="{PANEL}" stroke="{LINE}"/>
-  {text(0, -188, 'IDEA', 17, MUTED, mono=True, extra='text-anchor="middle" letter-spacing="3"')}
-  <rect x="128" y="70" width="103" height="35" rx="17" fill="{PANEL}" stroke="{LINE}"/>
-  {text(179, 93, 'CODE', 17, MUTED, mono=True, extra='text-anchor="middle" letter-spacing="3"')}
-  <rect x="-209" y="70" width="103" height="35" rx="17" fill="{PANEL}" stroke="{LINE}"/>
-  {text(-157, 93, 'SHIP', 17, MUTED, mono=True, extra='text-anchor="middle" letter-spacing="3"')}
-</g>'''
+def falling_leaves(w, h, animated):
+    leaves = ''
+    # Separate vector leaves move gently over the original illustration.
+    for i, (x, y, scale) in enumerate(((112,90,.8),(365,200,.6),(626,62,.9),(838,290,.6),(1110,143,.8),(1300,300,.5))):
+        x = x * w / 1440
+        y = y * h / 480
+        motion = (f'<animateTransform attributeName="transform" type="translate" '
+                  f'values="0 0;95 -28;190 12" dur="{10+i*1.3}s" begin="-{i*2}s" '
+                  f'repeatCount="indefinite"/>' if animated else '')
+        fading = (f'<animate attributeName="opacity" values="0;.65;.65;0" '
+                  f'keyTimes="0;.15;.75;1" dur="{10+i*1.3}s" begin="-{i*2}s" '
+                  'repeatCount="indefinite"/>' if animated else '')
+        leaves += f'''<g transform="translate({x} {y})"><g opacity=".55">{motion}{fading}
+          <path d="M0-12 3-4 9-8 7-1 14 0 5 4 6 11 0 6-6 11-5 4-14 0-7-1-9-8-3-4Z"
+            transform="rotate({i*31}) scale({scale})" fill="#b34c21"/>
+        </g></g>'''
+    return leaves
 
 
-def hero(mobile=False, animated=True):
-    width, height = (720, 860) if mobile else (1440, 600)
-    x = 46 if mobile else 70
-    dots = '<pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#39505c" opacity=".32"/></pattern>'
-    body = f'<defs>{dots}</defs><rect width="100%" height="100%" rx="24" fill="{BG}"/>'
-    body += '<rect x="1" y="1" width="99.8%" height="99.6%" rx="24" fill="url(#dots)" stroke="#24353f"/>'
-    body += f'<path d="M{x} 100H{width-x}" stroke="{LINE}"/>'
-    body += text(x, 64, 'SD / THE BUILDER FILES', 20, MINT, 500, True, 'letter-spacing="2"')
+def profile(theme, mobile=False, animated=True):
+    t = THEMES[theme]
+    w, h, cover_h = (720, 700, 330) if mobile else (1440, 750, 480)
+    avatar_x, avatar_y, avatar_size = (24,264,138) if mobile else (32,394,184)
+    camera = ('<animateTransform attributeName="transform" type="scale" '
+              'values="1;1.025;1" dur="18s" repeatCount="indefinite"/>' if animated else '')
+    c = f'''<defs>
+      <clipPath id="cover"><rect width="{w}" height="{cover_h}" rx="22"/></clipPath>
+      <clipPath id="avatar"><circle cx="{avatar_x+avatar_size/2}" cy="{avatar_y+avatar_size/2}" r="{avatar_size/2}"/></clipPath>
+    </defs>
+    <g clip-path="url(#cover)">
+      <g>{camera}<image href="{embedded('cover-art.jpg')}" x="0" y="0" width="{w}" height="{cover_h}" preserveAspectRatio="xMaxYMid slice"/></g>
+      {falling_leaves(w, cover_h, animated)}
+    </g>
+    <circle cx="{avatar_x+avatar_size/2}" cy="{avatar_y+avatar_size/2}" r="{avatar_size/2+9}" fill="{t['bg']}"/>
+    <image href="{embedded('avatar.jpg')}" x="{avatar_x}" y="{avatar_y}" width="{avatar_size}" height="{avatar_size}" clip-path="url(#avatar)"/>
+    '''
     if mobile:
-        body += text(x, 182, 'Shubham Das.', 75, WHITE, 700, extra='letter-spacing="-3"')
-        body += text(x, 241, 'Full stack developer. AI explorer.', 29, MINT, 500)
-        body += text(x, 290, 'Turning ideas into useful products.', 25, MUTED)
-        body += orbit(360, 532, .76, animated)
-        body += f'<path d="M{x} 737H{width-x}" stroke="{LINE}"/>'
-        body += f'<circle cx="{x+5}" cy="780" r="5" fill="{MINT}"/>'
-        body += text(x+24, 787, 'OPEN TO COLLABORATE', 19, MINT, mono=True)
-        body += text(width-x, 824, 'BHOPAL, INDIA / BUILD · LEARN · REPEAT', 17, MUTED, mono=True, extra='text-anchor="end"')
+        pill_x, pill_y, pill_w, pill_h = 417,360,280,45
+        name_y, name_size, role_y = 498,65,558
+        c += text(24, 607, 'Building useful things with AI.', 27, t['muted'])
+        c += text(24, 665, 'Bhopal, India', 23, t['muted'])
     else:
-        body += f'<circle cx="1064" cy="58" r="5" fill="{MINT}"/>'
-        body += text(1082, 65, 'OPEN TO COLLABORATE', 19, MINT, mono=True)
-        body += text(x-4, 241, 'Shubham Das.', 108, WHITE, 700, extra='letter-spacing="-5"')
-        body += text(x, 307, 'Full stack developer. AI explorer.', 33, MINT, 500)
-        body += text(x, 362, 'I connect thoughtful interfaces, solid APIs,', 25, MUTED)
-        body += text(x, 398, 'and AI that makes itself useful.', 25, MUTED)
-        body += orbit(1133, 310, .86, animated)
-        body += f'<path d="M{x} 488H{width-x}" stroke="{LINE}"/>'
-        body += text(x, 539, 'REACT / NEXT.JS / TYPESCRIPT / GEN AI', 20, MUTED, mono=True)
-        body += text(width-x, 539, 'BHOPAL, INDIA ↗', 20, MINT, mono=True, extra='text-anchor="end"')
-    suffix = '-mobile' if mobile else ''
-    suffix += '' if animated else '-still'
-    write(f'hero{suffix}.svg', width, height, 'Shubham Das — full stack developer & AI explorer', body,
-          'Bhopal, India. Turning ideas into useful products. Open to collaboration. A slowly rotating orbit connects idea, code, and ship.' if animated else
-          'Bhopal, India. Turning ideas into useful products. Open to collaboration. Static artwork for reduced motion.')
+        pill_x, pill_y, pill_w, pill_h = 1085,512,325,52
+        name_y, name_size, role_y = 650,72,712
+        c += text(1405, 712, 'Bhopal, India', 25, t['muted'], 'text-anchor="end"')
+    c += f'<rect x="{pill_x}" y="{pill_y}" width="{pill_w}" height="{pill_h}" rx="{pill_h/2}" fill="{t["pill"]}" stroke="{t["line"]}"/>'
+    c += f'<circle cx="{pill_x+24}" cy="{pill_y+pill_h/2}" r="5" fill="#2fbc86"/>'
+    c += text(pill_x+42, pill_y+pill_h/2+8, 'Open to collaborate', 23 if mobile else 26, t['fg'])
+    c += f'<text x="{24 if mobile else 32}" y="{name_y}" fill="{t["fg"]}" font-family="Georgia,Times New Roman,serif" font-size="{name_size}" font-style="italic" letter-spacing="-2">Shubham Das</text>'
+    c += text(24 if mobile else 34, role_y, 'Full Stack Developer & AI Explorer', 30 if mobile else 31, t['muted'])
+    suffix = ('-mobile' if mobile else '') + ('' if animated else '-still')
+    write(f'profile-{theme}{suffix}.svg', w, h, 'Shubham Das — Full Stack Developer & AI Explorer',
+          'Bhopal, India. Open to collaborate. An original anime sunset with gently drifting autumn leaves, and Shubham’s own GitHub avatar.', c)
 
 
-def glyph(kind, color):
-    common = f'fill="none" stroke="{color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"'
-    if kind == 'auralis':
-        shape = '<path d="M8 49V31M20 57V22M32 65V13M44 56V22M56 48V31"/><path d="M7 70H57" opacity=".3"/>'
-    elif kind == 'autofill':
-        shape = '<rect x="7" y="10" width="48" height="58" rx="8"/><path d="M18 26H35M18 39H32M18 52H27M38 49L44 55L59 37"/>'
-    elif kind == 'sevadaan':
-        shape = '<path d="M32 59S5 43 5 27C5 12 25 10 32 25C39 10 59 12 59 27C59 43 32 59 32 59Z"/><path d="M15 69H49" opacity=".3"/>'
+def stack(theme, animated=True, mobile=False):
+    t = THEMES[theme]
+    w = 720 if mobile else 1440
+    tools = [('React','◎',151),('Next.js','N',167),('TypeScript','TS',201),('Tailwind CSS','≈',229),
+             ('Node.js','⬡',183),('Python','Py',168),('PostgreSQL','▱',219),('Docker','▦',168),
+             ('OpenAI','✳',172),('LangChain','∞',202)]
+    total = sum(width+16 for _,_,width in tools)
+    chips = ''
+    x = 0
+    for label, icon, width in tools:
+        chips += f'<rect x="{x}" y="12" width="{width}" height="62" rx="31" fill="{t["pill"]}" stroke="{t["line"]}"/>'
+        chips += text(x+20, 52, icon, 25 if len(icon)<2 else 19, t['fg'], 'font-weight="600"')
+        chips += text(x+60, 52, label, 24, t['muted'], 'font-weight="500"')
+        x += width+16
+    if animated:
+        movement = f'<animateTransform attributeName="transform" type="translate" from="0 0" to="-{total} 0" dur="38s" repeatCount="indefinite"/>'
+        c = f'<g>{movement}{chips}<g transform="translate({total} 0)">{chips}</g></g>'
+        # The edge fades use opaque stops so chips disappear without hard cuts.
+        c += f'''<defs><linearGradient id="edge"><stop stop-color="{t['bg']}"/><stop offset="1" stop-color="{t['bg']}" stop-opacity="0"/></linearGradient></defs>
+        <rect width="60" height="88" fill="url(#edge)"/>
+        <rect x="{w-60}" width="60" height="88" fill="url(#edge)" transform="translate({2*w-60} 0) scale(-1 1)"/>'''
+        height = 88
     else:
-        shape = '<rect x="14" y="16" width="36" height="53" rx="10" transform="rotate(-12 32 42)"/><path d="M21 14L42 10M24 36L39 33L27 52L43 49M53 11L58 4M60 24L68 22"/>'
-    return f'<g transform="translate(653 48)" {common}>{shape}</g>'
-
-
-def project(slug, number, category, title, lines, tags, color, mobile_lines):
-    body = f'<rect x="1" y="1" width="778" height="338" rx="20" fill="{BG}" stroke="{LINE}"/>'
-    body += f'<path d="M34 0H146" stroke="{color}" stroke-width="3"/>'
-    body += text(36, 63, f'{number} / {category}', 20, color, mono=True, extra='letter-spacing="1"')
-    body += glyph(slug, color)
-    body += text(34, 137, title, 51, WHITE, 650, extra='letter-spacing="-1.5"')
-    for i, line in enumerate(lines):
-        body += text(36, 185+i*32, line, 25, MUTED)
-    body += f'<path d="M36 254H744" stroke="{LINE}"/>'
-    body += text(36, 300, tags, 19, MUTED, mono=True)
-    body += text(740, 301, '↗', 31, color, extra='text-anchor="end"')
-    write(f'project-{slug}.svg', 780, 340, f'{title} — {category.lower()}', body,
-          ' '.join(lines) + ' ' + tags + '. View repository.')
-    body = f'<rect x="1" y="1" width="358" height="418" rx="18" fill="{BG}" stroke="{LINE}"/>'
-    body += f'<path d="M24 0H112" stroke="{color}" stroke-width="3"/>'
-    body += text(24, 55, number + ' / SELECTED', 20, color, mono=True)
-    body += text(22, 139, title, 44, WHITE, 650, extra='letter-spacing="-1.5"')
-    for i, line in enumerate(mobile_lines):
-        body += text(24, 201+i*38, line, 27, MUTED)
-    body += f'<path d="M24 326H336" stroke="{LINE}"/>'
-    body += text(24, 375, tags.split(' / ')[0], 20, MUTED, mono=True)
-    body += text(333, 376, '↗', 31, color, extra='text-anchor="end"')
-    write(f'project-{slug}-mobile.svg', 360, 420, f'{title} — {category.lower()}', body,
-          ' '.join(lines) + ' ' + tags + '. View repository.')
+        # A fixed grid exposes every tool when motion is disabled.
+        c = ''
+        x = 10
+        for index, (label, icon, width) in enumerate(tools):
+            columns = 2 if mobile else 5
+            if index % columns == 0:
+                x = 10
+            y = 12 + (index // columns) * 78
+            c += f'<rect x="{x}" y="{y}" width="{width}" height="62" rx="31" fill="{t["pill"]}" stroke="{t["line"]}"/>'
+            c += text(x+20, y+40, icon, 25 if len(icon)<2 else 19, t['fg'], 'font-weight="600"')
+            c += text(x+60, y+40, label, 24, t['muted'], 'font-weight="500"')
+            x += 340 if mobile else width+16
+        height = 398 if mobile else 164
+    suffix = ('-mobile' if mobile else '') + ('' if animated else '-still')
+    write(f'stack-{theme}{suffix}.svg', w, height, 'Tech stack',
+          ', '.join(label for label,_,_ in tools), c)
 
 
 def main():
-    ASSETS.mkdir(exist_ok=True)
-    for mobile in (False, True):
+    for theme in THEMES:
         for animated in (False, True):
-            hero(mobile, animated)
-    project('auralis', '01', 'AI + AUTOMATION', 'Auralis AI',
-            ['Intelligent workflows. Better chatbots.', 'Less busywork for businesses.'],
-            'TYPESCRIPT / AI AUTOMATION', MINT, ['Intelligent workflows.', 'Better chatbots.'])
-    project('autofill', '02', 'PRODUCTIVITY', 'Autofill.AI',
-            ['Forms that practically fill themselves.', 'AI meets browser automation.'],
-            'JAVASCRIPT / AUTOMATION', '#a8d7fa', ['Forms, filled by AI.', 'Less repetitive work.'])
-    project('sevadaan', '03', 'SOCIAL IMPACT', 'SevaDaan',
-            ['Connecting NGOs, volunteers, and donors.', 'A shared space for doing good.'],
-            'TYPESCRIPT / COMMUNITY', '#e3c894', ['NGOs. Volunteers.', 'Donors. Connected.'])
-    project('fizz', '04', '3D + MOTION', 'Fizz',
-            ['A playful storefront with a little fizz.', '3D, motion, and a fictional soda brand.'],
-            'TYPESCRIPT / CREATIVE WEB', '#f2b5a7', ['A playful 3D shop.', 'Made to pop.'])
-    body = f'<rect width="1440" height="148" rx="20" fill="{BG}"/>'
-    body += f'<path d="M45 43H1395" stroke="{LINE}"/>'
-    body += text(48, 99, 'STAY CURIOUS. BUILD USEFUL THINGS.', 24, MINT, mono=True, extra='letter-spacing="2"')
-    body += text(1390, 102, 'sd.', 42, WHITE, 600, extra='text-anchor="end" letter-spacing="-3"')
-    write('footer.svg', 1440, 148, 'Stay curious. Build useful things. — Shubham Das', body)
-    body = f'<rect width="720" height="180" rx="20" fill="{BG}"/>'
-    body += f'<path d="M36 35H684" stroke="{LINE}"/>'
-    body += text(36, 92, 'STAY CURIOUS.', 25, MINT, mono=True, extra='letter-spacing="2"')
-    body += text(36, 134, 'BUILD USEFUL THINGS.', 25, MINT, mono=True, extra='letter-spacing="2"')
-    body += text(677, 131, 'sd.', 49, WHITE, 600, extra='text-anchor="end" letter-spacing="-3"')
-    write('footer-mobile.svg', 720, 180, 'Stay curious. Build useful things. — Shubham Das', body)
-    print(f'Generated {len(list(ASSETS.glob("*.svg")))} SVG assets in {ASSETS}')
+            for mobile in (False, True):
+                profile(theme, mobile, animated)
+                stack(theme, animated, mobile)
+    print('Generated 8 profile headers and 8 tech strips.')
 
 
 if __name__ == '__main__':
